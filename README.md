@@ -13,7 +13,7 @@ GIWA Sepolia uses chain ID 91342 and test ETH. Production-chain transactions are
 ## Features
 
 - Read-only transaction inspection, verified-explorer ABI decoding, logs and gas usage.
-- Separate pending, sealed, safe and finalized states; unavailable heads remain unknown.
+- Separate pending, speculative Flashblocks preconfirmations, sealed, safe and finalized states; unavailable heads remain unknown.
 - Best-effort preceding-block replay for reverted calls, with its state limitations exposed.
 - Standard RPC and Flashblocks health checks, block age and wallet nonce comparison.
 - Downloadable JSON reports. No signer, custodial keys or transaction broadcasting.

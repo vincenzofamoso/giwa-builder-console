@@ -171,12 +171,37 @@ export class Diagnostics {
   }
   async transaction(hash: Hex) {
     await this.assertNetwork();
-    const transaction = await this.rpc.getTransaction({ hash });
+    let transaction: any;
     let receipt: any = null;
+    let receiptSource = "sealed RPC";
+    let flashChecked: boolean | undefined;
+    const flashReady = async () => {
+      if (flashChecked === undefined)
+        flashChecked = await this.flash
+          .getChainId()
+          .then((id: number) => id === giwaSepolia.id)
+          .catch(() => false);
+      return flashChecked;
+    };
+    try {
+      transaction = await this.rpc.getTransaction({ hash });
+    } catch (error: any) {
+      if (error?.name !== "TransactionNotFoundError" || !(await flashReady()))
+        throw error;
+      transaction = await this.flash.getTransaction({ hash });
+    }
     try {
       receipt = await this.rpc.getTransactionReceipt({ hash });
-    } catch (e: any) {
-      if (e?.name !== "TransactionReceiptNotFoundError") throw e;
+    } catch (error: any) {
+      if (error?.name !== "TransactionReceiptNotFoundError") throw error;
+    }
+    if (!receipt && (await flashReady())) {
+      try {
+        receipt = await this.flash.getTransactionReceipt({ hash });
+        if (receipt) receiptSource = "Flashblocks RPC";
+      } catch {
+        /* An unavailable preconfirmation remains pending. */
+      }
     }
     const [latest, safe, finalized, abi] = await Promise.all([
       this.rpc.getBlockNumber(),
@@ -186,13 +211,20 @@ export class Diagnostics {
         ? this.verifiedABI(transaction.to)
         : Promise.resolve(undefined),
     ]);
-    const finality = classifyFinality(receipt?.blockNumber ?? null, {
-      latest,
-      safe: safe?.number,
-      finalized: finalized?.number,
-    });
+    const finality =
+      receiptSource === "Flashblocks RPC"
+        ? "preconfirmed"
+        : classifyFinality(receipt?.blockNumber ?? null, {
+            latest,
+            safe: safe?.number,
+            finalized: finalized?.number,
+          });
     const suggestions: string[] = [];
     let replay: any = null;
+    if (receiptSource === "Flashblocks RPC")
+      suggestions.push(
+        "This execution result is a speculative Flashblocks preconfirmation. Wait for a sealed receipt before relying on its outcome.",
+      );
     if (!receipt)
       suggestions.push(
         "The sealed RPC has no receipt yet. Check the sender’s latest and pending nonce before retrying; a missing receipt does not prove failure.",
@@ -201,7 +233,11 @@ export class Diagnostics {
       suggestions.push(
         "The transaction reverted. Check the decoded arguments, token allowance, balance and contract requirements.",
       );
-      if (transaction.to && receipt.blockNumber > 0n) {
+      if (
+        transaction.to &&
+        receipt.blockNumber > 0n &&
+        receiptSource === "sealed RPC"
+      ) {
         try {
           await this.rpc.call({
             account: transaction.from,
@@ -242,6 +278,7 @@ export class Diagnostics {
       explorer: `${EXPLORER}/tx/${hash}`,
       status: receipt?.status || "pending",
       finality,
+      receiptSource,
       from: transaction.from,
       to: transaction.to,
       value: formatEther(transaction.value),
@@ -258,7 +295,13 @@ export class Diagnostics {
       gasPriceGwei: transaction.gasPrice
         ? formatGwei(transaction.gasPrice)
         : null,
-      decoded: decodeCall(transaction.input, abi),
+      decoded: transaction.to
+        ? decodeCall(transaction.input, abi)
+        : {
+            name: "Contract deployment",
+            args: [],
+            source: "creation bytecode",
+          },
       calldata: transaction.input,
       logs: receipt?.logs || [],
       replay,
@@ -272,6 +315,26 @@ export class Diagnostics {
       const b = await this.rpc.getBlock({ blockNumber: head - BigInt(n) });
       if (b.transactions.length) return { hash: b.transactions[0] };
     }
+    try {
+      const response = await this.fetcher(
+        `${EXPLORER}/api/v2/transactions?filter=validated`,
+        { signal: AbortSignal.timeout(7000), redirect: "error" },
+      );
+      if (response.ok) {
+        const text = await response.text();
+        if (text.length < 2000000) {
+          const data = JSON.parse(text);
+          if (Array.isArray(data.items)) {
+            const item = data.items.find(
+              (t: any) =>
+                typeof t?.hash === "string" &&
+                /^0x[0-9a-fA-F]{64}$/.test(t.hash),
+            );
+            if (item) return { hash: item.hash };
+          }
+        }
+      }
+    } catch {}
     return { hash: null };
   }
 }

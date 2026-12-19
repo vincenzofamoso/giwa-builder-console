@@ -73,3 +73,43 @@ describe("transaction diagnostics", () => {
     expect(r.warnings).toHaveLength(3);
   });
 });
+
+it("keeps a Flashblocks receipt speculative even when a sealed head has advanced", async () => {
+  const hash = ("0x" + "12".repeat(32)) as `0x${string}`;
+  const tx = {
+    from: "0x0000000000000000000000000000000000000001",
+    to: null,
+    input: "0x00",
+    value: 0n,
+    nonce: 1,
+    gas: 21000n,
+  };
+  const missing = Object.assign(new Error("missing"), {
+    name: "TransactionReceiptNotFoundError",
+  });
+  const d = new Diagnostics(
+    {
+      getChainId: async () => 91342,
+      getTransaction: async () => tx,
+      getTransactionReceipt: async () => {
+        throw missing;
+      },
+      getBlockNumber: async () => 101n,
+      getBlock: async () => ({ number: 100n }),
+    },
+    {
+      getChainId: async () => 91342,
+      getTransactionReceipt: async () => ({
+        status: "success",
+        blockNumber: 100n,
+        gasUsed: 20000n,
+        effectiveGasPrice: 1n,
+        logs: [],
+      }),
+    },
+  );
+  const result = await d.transaction(hash);
+  expect(result.finality).toBe("preconfirmed");
+  expect(result.receiptSource).toBe("Flashblocks RPC");
+  expect(result.decoded.name).toBe("Contract deployment");
+});
