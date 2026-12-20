@@ -1,6 +1,8 @@
+import { offlineMode } from "../../shared/reports";
 import { useState } from "react";
 import type { Abi } from "viem";
 export type ToolProps = {
+  onImportReport?: (report: any) => void;
   transaction: any;
   network: any;
   abi: Abi;
@@ -18,6 +20,8 @@ export function Result({ value }: { value: unknown }) {
   );
 }
 export async function api(path: string, body?: unknown, signal?: AbortSignal) {
+  if (offlineMode())
+    throw new Error("Offline mode: API requests are disabled.");
   const response = await fetch("api/tools/" + path, {
     method: body === undefined ? "GET" : "POST",
     headers:

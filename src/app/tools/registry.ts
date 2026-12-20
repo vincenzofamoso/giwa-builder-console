@@ -1,3 +1,4 @@
+import OfflineTool from "./OfflineTool";
 import WorkspaceTool from "./WorkspaceTool";
 import BulkTool from "./BulkTool";
 import HealthTool from "./HealthTool";
@@ -14,6 +15,7 @@ import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  { id: "offline", name: "Offline report viewer", Component: OfflineTool },
   { id: "workspaces", name: "Saved workspaces", Component: WorkspaceTool },
   { id: "bulk", name: "Bulk transaction inspector", Component: BulkTool },
   { id: "health", name: "RPC health history", Component: HealthTool },

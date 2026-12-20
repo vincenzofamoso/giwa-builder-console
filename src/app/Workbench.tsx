@@ -1,14 +1,17 @@
+import { offlineMode } from "../shared/reports";
 import { useState } from "react";
 import type { Abi } from "viem";
 import { tools } from "./tools/registry";
 export default function Workbench({
   transaction,
   network,
+  onImportReport,
 }: {
+  onImportReport?: (report: any) => void;
   transaction: any;
   network: any;
 }) {
-  const [selected, setSelected] = useState(tools[0].id),
+  const [selected, setSelected] = useState(offlineMode() ? "offline" : "abi"),
     [abi, setAbi] = useState<Abi>([]);
   const Tool = (tools.find((t) => t.id === selected) || tools[0]).Component;
   return (
@@ -33,6 +36,7 @@ export default function Workbench({
         </label>
         <Tool
           key={selected}
+          onImportReport={onImportReport}
           transaction={transaction}
           network={network}
           abi={abi}

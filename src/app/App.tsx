@@ -1,3 +1,4 @@
+import { offlineMode } from "../shared/reports";
 import { useState, useEffect } from "react";
 import Workbench from "./Workbench";
 import {
@@ -14,6 +15,8 @@ import {
 } from "lucide-react";
 const pretty = (v: unknown) => JSON.stringify(v, null, 2);
 async function get(url: string) {
+  if (offlineMode())
+    throw new Error("Offline mode: API requests are disabled.");
   const r = await fetch(url);
   const d = await r.json();
   if (!r.ok) throw new Error(d.error || "Request failed");
@@ -43,7 +46,7 @@ export default function App() {
     }
   }
   useEffect(() => {
-    void refresh();
+    if (!offlineMode()) void refresh();
   }, []);
   async function inspect(value = hash) {
     setBusy(true);
@@ -145,6 +148,12 @@ export default function App() {
           </span>
         </header>
         <div className="content">
+          {offlineMode() && (
+            <p className="notice">
+              Offline report mode · All API requests are disabled.{" "}
+              <a href="?">Return to live mode</a>
+            </p>
+          )}
           <section className="hero">
             <div>
               <span className="eyebrow">YOUR CHAIN, IN CONTEXT</span>
@@ -400,7 +409,7 @@ export default function App() {
                   className="panel-body"
                   onSubmit={(e) => {
                     e.preventDefault();
-                    void refresh();
+                    if (!offlineMode()) void refresh();
                   }}
                 >
                   <div className="field">
@@ -432,7 +441,14 @@ export default function App() {
               </section>
             </div>
           </div>
-          <Workbench transaction={tx} network={network} />
+          <Workbench
+            transaction={tx}
+            network={network}
+            onImportReport={(report) => {
+              setTx(report.transaction || null);
+              setNetwork(report.network || null);
+            }}
+          />
           <div className="notice">
             Testnet environment · GIWA mainnet is under development. Reports
             describe the configured RPC’s view at the time of inspection.
