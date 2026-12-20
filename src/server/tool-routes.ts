@@ -1,3 +1,4 @@
+import { inspectAttestation } from "./dojang";
 import { inspectBulk } from "./bulk";
 import { compareProviders } from "./providers";
 import { feeBreakdown } from "../shared/fees";
@@ -126,6 +127,9 @@ export function toolRoutes(d: Diagnostics) {
       legacyHeaders: false,
     }),
     async (req, res) => res.json(await inspectBulk(d, req.body)),
+  );
+  router.post("/dojang", async (req, res) =>
+    res.json(await inspectAttestation(d, req.body)),
   );
   return router;
 }

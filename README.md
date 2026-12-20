@@ -129,3 +129,9 @@ After checkout and Node setup, a local action step is:
 ```
 
 Other repositories can use `vincenzofamoso/giwa-builder-console/.github/actions/diagnose@COMMIT_SHA`, pinned to a reviewed commit. Set `value` for a transaction hash or proxy address. Inputs are passed through environment variables rather than interpolated into shell code. The action prints diagnostic JSON; review the service's output before using it in public workflow logs. [Composite-action documentation](https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action).
+
+### Dojang attestation inspector
+
+Inspect a UID against the official GIWA Sepolia EAS predeploy, at one sealed block. The tool shows issuance time, expiry, revocation, recipient, attester, schema registry information and known schema payloads. Optional expected issuer/recipient/schema fields produce explicit match results. A false Verified Address claim remains false even when the record is active; activity alone never establishes trust or access eligibility. Balance proof arrays are decoded as payloads, not validated. [Official deployment and schema reference](https://docs.giwa.io/giwa-chain/en/giwa-ecosystem/dojang/contracts).
+
+All 20 tools are available through the Builder tools selector. Advanced methods depend on the configured provider: the public RPC may decline tracing or simulation. Unsupported capabilities are shown explicitly, while other upstream failures remain errors. No tool signs or broadcasts transactions.

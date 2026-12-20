@@ -1,3 +1,4 @@
+import DojangTool from "./DojangTool";
 import CliTool from "./CliTool";
 import RedactionTool from "./RedactionTool";
 import CompareTool from "./CompareTool";
@@ -18,6 +19,7 @@ import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  { id: "dojang", name: "Dojang attestation inspector", Component: DojangTool },
   { id: "cli", name: "CLI and GitHub Action", Component: CliTool },
   {
     id: "redact",
@@ -45,4 +47,4 @@ export const tools = [
   { id: "trace", name: "Visual call traces", Component: TraceTool },
   { id: "events", name: "Readable event logs", Component: EventsTool },
   { id: "abi", name: "Custom ABI decoder", Component: AbiTool },
-];
+].reverse();
