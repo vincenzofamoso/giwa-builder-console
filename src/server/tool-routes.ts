@@ -1,3 +1,4 @@
+import { readContract } from "./contract-read";
 import { stateChanges } from "../shared/state-diff";
 import { simulate } from "./simulation";
 import { Router } from "express";
@@ -81,5 +82,8 @@ export function toolRoutes(d: Diagnostics) {
       result: diff.available ? stateChanges(diff.result) : undefined,
     });
   });
+  router.post("/read", async (req, res) =>
+    res.json(await readContract(d, req.body)),
+  );
   return router;
 }

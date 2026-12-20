@@ -1,9 +1,11 @@
+import ReadTool from "./ReadTool";
 import StateTool from "./StateTool";
 import SimulationTool from "./SimulationTool";
 import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  { id: "read", name: "Contract reader", Component: ReadTool },
   { id: "state", name: "State-change viewer", Component: StateTool },
   { id: "simulate", name: "Transaction simulator", Component: SimulationTool },
   { id: "trace", name: "Visual call traces", Component: TraceTool },
