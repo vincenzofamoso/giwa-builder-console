@@ -139,3 +139,5 @@ All 20 tools are available through the Builder tools selector. Advanced methods 
 ### Browser integration checks
 
 After `npm ci`, run `npx playwright install chromium`, `npm run build` and `npm run test:browser`. The deterministic fixture exercises every tool through the real UI and API, checks desktop/mobile overflow, verifies downloads and local workspace behavior, and asserts that offline mode makes zero API requests. It uses no external RPC or signing keys. CI runs this alongside the unit/API suite and the composite action fixture.
+
+Simulation offers two explicit modes: **execution only** (the default, like `eth_call`, skips transaction funding/nonce/fee validation) and **transaction validation** (requires a sender, gas limit and fee cap). The tool never silently downgrades validation after a rejection. Fee-cap failures are explained without exposing upstream connection details. The [Geth simulation reference](https://geth.ethereum.org/docs/interacting-with-geth/rpc/ns-eth#eth-simulate-v1) describes the validation distinction.

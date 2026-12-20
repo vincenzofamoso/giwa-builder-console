@@ -20,7 +20,7 @@ test("simulates only the validated chain and never broadcasts", async () => {
   ).toBe(true);
   expect(rpc.request.mock.calls[0][0]).toMatchObject({
     method: "eth_simulateV1",
-    params: [{ validation: true }, "pending"],
+    params: [{ validation: false }, "pending"],
   });
   const wrong = createApp(new Diagnostics(rpc, { getChainId: async () => 1 }));
   expect(
@@ -44,4 +44,29 @@ test("bounds and validates JSON bodies", async () => {
         .send({ data: "a".repeat(140000) })
     ).status,
   ).toBe(413);
+});
+
+test("requires explicit fees for transaction validation and reports EVM rejection without a fallback", async () => {
+  const rpc = {
+    getChainId: async () => 91342,
+    request: vi.fn(async (_req: any) => {
+      throw { code: -38012, message: "private upstream detail" };
+    }),
+  };
+  const app = createApp(new Diagnostics(rpc, rpc));
+  expect(
+    (
+      await request(app)
+        .post("/api/tools/simulate")
+        .send({ to, mode: "transaction" })
+    ).status,
+  ).toBe(400);
+  expect(rpc.request).not.toHaveBeenCalled();
+  const r = await request(app)
+    .post("/api/tools/simulate")
+    .send({ to, from: to, mode: "transaction", maxFeePerGas: "0x1" });
+  expect(r.body.validationFailed).toBe(true);
+  expect(r.body.error.message).toContain("below");
+  expect(JSON.stringify(r.body)).not.toContain("private");
+  expect(rpc.request).toHaveBeenCalledOnce();
 });
