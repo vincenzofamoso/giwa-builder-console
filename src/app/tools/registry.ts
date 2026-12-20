@@ -1,3 +1,4 @@
+import RedactionTool from "./RedactionTool";
 import CompareTool from "./CompareTool";
 import OfflineTool from "./OfflineTool";
 import WorkspaceTool from "./WorkspaceTool";
@@ -16,6 +17,11 @@ import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  {
+    id: "redact",
+    name: "Privacy-aware report builder",
+    Component: RedactionTool,
+  },
   { id: "compare", name: "Report comparison", Component: CompareTool },
   { id: "offline", name: "Offline report viewer", Component: OfflineTool },
   { id: "workspaces", name: "Saved workspaces", Component: WorkspaceTool },
