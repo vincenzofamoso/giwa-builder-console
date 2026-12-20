@@ -1,0 +1,57 @@
+{
+  "generatedBy": "GIWA Builder Console",
+  "network": {
+    "chainId": 91342,
+    "network": "GIWA Sepolia",
+    "checkedAt": "2026-12-20T14:01:34.396Z",
+    "latencyMs": 189,
+    "latest": {
+      "number": "44430176",
+      "timestamp": "1797775292",
+      "hash": "0x359f88739ff6eebb5069fd1ff05908ed8f6114793cc1b1c6d0578311b2dbf8c1",
+      "seconds": 2,
+      "stale": false
+    },
+    "safe": "44429882",
+    "finalized": "44429180",
+    "flashblocks": {
+      "available": true,
+      "pending": "44430178",
+      "note": "Pending state is speculative and can change before a block is sealed."
+    },
+    "nonce": null,
+    "warnings": []
+  },
+  "transaction": {
+    "chainId": 91342,
+    "checkedAt": "2026-12-20T14:01:37.351Z",
+    "hash": "0xe38d4ae3629398163a0fb53dab37caab15d933f76d7e8dda6645ec6fe7ced136",
+    "explorer": "https://sepolia-explorer.giwa.io/tx/0xe38d4ae3629398163a0fb53dab37caab15d933f76d7e8dda6645ec6fe7ced136",
+    "status": "success",
+    "finality": "sealed",
+    "receiptSource": "sealed RPC",
+    "from": "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0001",
+    "to": "0x4200000000000000000000000000000000000015",
+    "value": "0",
+    "nonce": 44430207,
+    "block": "44430177",
+    "gasLimit": "1000000",
+    "gasUsed": "46170",
+    "executionFee": "0",
+    "feeNote": "Execution fee only; additional L1 data fees may apply.",
+    "gasPriceGwei": null,
+    "decoded": {
+      "name": "Unknown contract call",
+      "selector": "0x3db6be2b",
+      "args": [],
+      "source": "raw calldata",
+      "note": "No matching verified ABI. A selector alone does not establish a function signature."
+    },
+    "calldata": "0x3db6be2b00000558000c3c9d0000000000000001000000006b27df840000000000bcda450000000000000000000000000000000000000000000000000000000000002a4200000000000000000000000000000000000000000000000000000000000002a97e1375d496ba0eedbd11d23d636eab714e6bf2af9a84a72cf61d0cedd14d1dff0000000000000000000000001caaaa58002a7e8b4c6f427ac2c943767b4d6cd70000000000000000000000000190",
+    "logs": [],
+    "replay": null,
+    "suggestions": [
+      "Execution succeeded. Check emitted events and expected state changes before treating an application action as complete."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+name: Builder workflow
+description: Tell us what you were trying to understand and what would help.
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What were you trying to understand?
+      description: Describe a real debugging or integration task.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What helped, and what was missing?
+      description: An unclear message or missing diagnostic is useful feedback.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Console revision and browser (optional)

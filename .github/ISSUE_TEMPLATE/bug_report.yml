@@ -1,0 +1,29 @@
+name: Diagnostic bug
+description: Report a result, error or workflow that you can reproduce.
+body:
+  - type: markdown
+    attributes:
+      value: Please exclude credentials, environment files and private RPC URLs. Use SECURITY.md for security reports.
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the console revision and browser when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: input
+    id: transaction
+    attributes:
+      label: Public GIWA Sepolia transaction hash (optional)
+      description: Share only a transaction you are comfortable discussing publicly.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reviewed report or screenshot (optional)
+      description: Include the capture time. Remove credentials and private information before attaching anything.

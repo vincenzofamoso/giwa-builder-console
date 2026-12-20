@@ -1,38 +1,84 @@
 # GIWA Builder Console
 
-A read-only diagnostic console for GIWA Sepolia transactions, RPC health and Flashblocks.
+**Understand a GIWA Sepolia transaction before you retry it.**
 
-Independent community tooling; not an official GIWA product.
+Inspect execution status, decoded calls, chain checkpoints and pending nonces in one read-only workspace. Export a JSON report when you need a second pair of eyes.
 
-## Development
+[![CI](https://github.com/vincenzofamoso/giwa-builder-console/actions/workflows/ci.yml/badge.svg)](https://github.com/vincenzofamoso/giwa-builder-console/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Requires Node.js 22 or later. Run `npm ci`, then `npm run dev`.
+![GIWA Builder Console showing a real Sepolia transaction and chain checkpoints](docs/assets/console-overview.png)
 
-GIWA Sepolia uses chain ID 91342 and test ETH. Production-chain transactions are outside this project's current scope.
+Independent community tooling, not an official GIWA product. Built for **GIWA Sepolia, chain ID 91342**. No wallet connection, API key or test ETH is needed to inspect transactions with the default public RPCs.
 
-## Features
+## Try it locally
 
-- Read-only transaction inspection, verified-explorer ABI decoding, logs and gas usage.
-- Separate pending, speculative Flashblocks preconfirmations, sealed, safe and finalized states; unavailable heads remain unknown.
-- Best-effort preceding-block replay for reverted calls, with its state limitations exposed.
-- Standard RPC and Flashblocks health checks, block age and wallet nonce comparison.
-- Downloadable JSON reports. No signer, custodial keys or transaction broadcasting.
-
-## Run
+Requires **Node.js 22.12 or later** and npm. With Node already installed:
 
 ```sh
+git clone https://github.com/vincenzofamoso/giwa-builder-console.git
+cd giwa-builder-console
 npm ci
-npm test
 npm run build
-PORT=19081 npm start
+npm start
 ```
 
-Open `http://127.0.0.1:19081`. `npm run dev` starts the Vite frontend and API separately.
+Open **[127.0.0.1:19081](http://127.0.0.1:19081)**. Choose **Use a recent transaction**, or paste a GIWA Sepolia transaction hash. Open **Call data**, inspect the chain checkpoints, then choose **Export report**.
 
-Configure `GIWA_RPC_URL` and `GIWA_FLASHBLOCKS_RPC_URL` on the server. The service verifies chain ID 91342. Endpoint overrides come only from operator configuration, never HTTP input. `/health` checks the service, `/api/network` checks chain connectivity, and `/api/transactions/:hash` inspects a transaction. Public RPC endpoints are rate-limited; production traffic needs a suitable provider. Checks are request-driven; the app runs no background poller.
+For development, run `npm run dev` and open the Vite URL printed in the terminal. The API uses port 19081.
 
-RPCs and the explorer are external dependencies. An unverified selector is shown as unknown. Replay at the preceding block cannot reproduce every intra-block state change, and the execution-fee field excludes any additional L1 data fees. This console is not a mainnet-availability announcement.
+## See the workflow
 
-## Validation
+![Recorded workflow: check the network, inspect a transaction, and export its report](docs/assets/console-demo.gif)
 
-`npm test` covers finality boundaries, missing heads, wrong networks, ABI decoding and invalid requests. `npm run build` runs the TypeScript compiler and produces the frontend and server.
+The recording replays [an actual RPC report](docs/examples/giwa-diagnostics.json) captured on December 20, 2026. It is a historical example, not a live network-status indicator. [Follow the walkthrough](docs/walkthrough.md) or [try the diagnostic API](docs/walkthrough.md#use-the-api).
+
+In that example, execution succeeded in block **44,430,177**, while the call selector had no matching verified ABI. The console left the call **unknown**, showed its raw selector and preserved the execution result. Success alone does not identify the function or prove an application's intended outcome.
+
+## What you can check
+
+| Question | What the console shows |
+| --- | --- |
+| Did my transaction execute? | Receipt status and source, block, gas usage and emitted logs. |
+| Is that result settled? | Separate pending, speculative Flashblocks, sealed, safe and finalized states. Missing checkpoints remain unavailable. |
+| What did the call do? | Arguments decoded from a matching verified explorer ABI, or an explicitly unknown call with raw calldata. |
+| Is the RPC responding? | Expected chain ID, block freshness, checkpoint availability and diagnostic round-trip time. |
+| Is my wallet nonce ahead? | Latest and pending nonce comparison, with its limitations explained. |
+| What should I share in a bug report? | A downloadable JSON snapshot with timestamps and the RPC's observed state. |
+
+For reverted transactions, the console also attempts a replay at the preceding block and labels it as best effort. It does not provide an execution trace.
+
+## Configuration
+
+The defaults use GIWA's public Sepolia endpoints. No environment file is required for the quickstart. Export environment variables in your shell when overriding them; the app does not automatically load `.env` files.
+
+| Variable | Default |
+| --- | --- |
+| `PORT` | `19081` |
+| `HOST` | `127.0.0.1` |
+| `GIWA_RPC_URL` | `https://sepolia-rpc.giwa.io` |
+| `GIWA_FLASHBLOCKS_RPC_URL` | `https://sepolia-rpc-flashblocks.giwa.io` |
+
+The server verifies chain ID 91342. Endpoint overrides are operator configuration, never HTTP input. Public RPC endpoints have rate limits; a busy deployment needs a suitable provider. Checks run on request, with no background poller.
+
+## Boundaries
+
+- Read-only: no signer, custodial keys, wallet connection or transaction broadcasting.
+- Testnet only. This project makes no mainnet-availability claim.
+- Unknown selectors stay unknown. Selector matching alone does not establish a function signature.
+- Pending state is speculative; sealed blocks can still reorganize.
+- A preceding-block replay cannot reproduce every intra-block state change.
+- The execution-fee field excludes any additional L1 data fees.
+- RPCs and the verified-contract explorer are external dependencies. Reports describe their view at the time of inspection.
+
+## Help improve it
+
+[Report a bug](https://github.com/vincenzofamoso/giwa-builder-console/issues/new?template=bug_report.yml) or [tell us about your builder workflow](https://github.com/vincenzofamoso/giwa-builder-console/issues/new?template=builder_feedback.yml). A transaction you could not understand, an unclear message or a missing diagnostic is useful feedback.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and checks, and [SECURITY.md](SECURITY.md) for security reports. For attestation-based access control, see the companion [Dojang Access Kit](https://github.com/vincenzofamoso/dojang-access-kit).
+
+If this saves you debugging time, consider starring the repository.
+
+## Validation and license
+
+`npm test` covers finality boundaries, missing heads, wrong networks, ABI decoding and invalid requests. `npm run build` checks TypeScript and builds the frontend and server. [MIT licensed](LICENSE).
