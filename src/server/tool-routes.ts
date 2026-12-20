@@ -1,3 +1,4 @@
+import { inspectBulk } from "./bulk";
 import { compareProviders } from "./providers";
 import { feeBreakdown } from "../shared/fees";
 import { inspectAllowance } from "./allowance";
@@ -116,5 +117,15 @@ export function toolRoutes(d: Diagnostics) {
     res.json(await compareProviders(d, req.body)),
   );
   router.get("/health", async (_req, res) => res.json(await d.network()));
+  router.post(
+    "/bulk",
+    rateLimit({
+      windowMs: 60000,
+      limit: 3,
+      standardHeaders: "draft-8",
+      legacyHeaders: false,
+    }),
+    async (req, res) => res.json(await inspectBulk(d, req.body)),
+  );
   return router;
 }

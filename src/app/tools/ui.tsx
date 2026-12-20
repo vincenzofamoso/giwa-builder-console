@@ -95,3 +95,14 @@ export function Field({
     </label>
   );
 }
+
+export function downloadJSON(value: unknown, filename: string) {
+  const url = URL.createObjectURL(
+    new Blob([stringify(value)], { type: "application/json" }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

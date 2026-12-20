@@ -1,3 +1,4 @@
+import BulkTool from "./BulkTool";
 import HealthTool from "./HealthTool";
 import ProvidersTool from "./ProvidersTool";
 import TimingTool from "./TimingTool";
@@ -12,6 +13,7 @@ import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  { id: "bulk", name: "Bulk transaction inspector", Component: BulkTool },
   { id: "health", name: "RPC health history", Component: HealthTool },
   { id: "providers", name: "RPC comparison", Component: ProvidersTool },
   { id: "timing", name: "Flashblocks timing dashboard", Component: TimingTool },
