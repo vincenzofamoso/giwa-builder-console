@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import Workbench from "./Workbench";
 import {
   Activity,
   Search,
@@ -104,6 +105,7 @@ export default function App() {
             <Activity />
             Diagnostics
           </a>
+          <a href="#tools">Builder tools</a>
           <a href="#network">
             <Blocks />
             Network status
@@ -430,6 +432,7 @@ export default function App() {
               </section>
             </div>
           </div>
+          <Workbench transaction={tx} network={network} />
           <div className="notice">
             Testnet environment · GIWA mainnet is under development. Reports
             describe the configured RPC’s view at the time of inspection.

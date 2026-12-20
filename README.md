@@ -82,3 +82,9 @@ If this saves you debugging time, consider starring the repository.
 ## Validation and license
 
 `npm test` covers finality boundaries, missing heads, wrong networks, ABI decoding and invalid requests. `npm run build` checks TypeScript and builds the frontend and server. [MIT licensed](LICENSE).
+
+## Builder tools
+
+Open **Builder tools** below the transaction inspector. These tools are read-only.
+
+- **Custom ABI decoder:** upload a JSON ABI or artifact and decode calldata locally, with user-provided provenance clearly shown.

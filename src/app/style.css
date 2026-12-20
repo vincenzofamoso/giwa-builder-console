@@ -688,3 +688,48 @@ summary {
     transition: none !important;
   }
 }
+
+.workbench {
+  margin: 24px 0;
+}
+.tool-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.tool-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.tool-form input,
+.tool-form textarea,
+.workbench select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.tool-result {
+  max-height: 560px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.tool-form button {
+  justify-self: start;
+}
+.tool-table {
+  width: 100%;
+  border-collapse: collapse;
+  display: block;
+  overflow: auto;
+}
+.tool-table td,
+.tool-table th {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
