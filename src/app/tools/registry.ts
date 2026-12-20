@@ -1,3 +1,4 @@
+import WorkspaceTool from "./WorkspaceTool";
 import BulkTool from "./BulkTool";
 import HealthTool from "./HealthTool";
 import ProvidersTool from "./ProvidersTool";
@@ -13,6 +14,7 @@ import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  { id: "workspaces", name: "Saved workspaces", Component: WorkspaceTool },
   { id: "bulk", name: "Bulk transaction inspector", Component: BulkTool },
   { id: "health", name: "RPC health history", Component: HealthTool },
   { id: "providers", name: "RPC comparison", Component: ProvidersTool },
