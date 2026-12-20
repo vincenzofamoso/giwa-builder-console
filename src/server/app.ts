@@ -3,6 +3,7 @@ import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
 import path from "node:path";
+import { toolRoutes } from "./tool-routes";
 import { Diagnostics } from "./diagnostics";
 const hash = z.string().regex(/^0x[0-9a-fA-F]{64}$/);
 const address = z.string().regex(/^0x[0-9a-fA-F]{40}$/);
@@ -55,6 +56,7 @@ export function createApp(diagnostics = new Diagnostics()) {
   app.get("/api/recent", async (_req, res) =>
     res.json(await diagnostics.recent()),
   );
+  app.use("/api/tools", toolRoutes(diagnostics));
   app.use("/api", (_req, res) =>
     res.status(404).json({ error: "Unknown API route" }),
   );
