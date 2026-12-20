@@ -1,3 +1,4 @@
+import { inspectProxy } from "./proxy";
 import { readContract } from "./contract-read";
 import { stateChanges } from "../shared/state-diff";
 import { simulate } from "./simulation";
@@ -84,6 +85,9 @@ export function toolRoutes(d: Diagnostics) {
   });
   router.post("/read", async (req, res) =>
     res.json(await readContract(d, req.body)),
+  );
+  router.get("/proxy/:address", async (req, res) =>
+    res.json(await inspectProxy(d, req.params.address)),
   );
   return router;
 }
