@@ -88,3 +88,4 @@ If this saves you debugging time, consider starring the repository.
 Open **Builder tools** below the transaction inspector. These tools are read-only.
 
 - **Custom ABI decoder:** upload a JSON ABI or artifact and decode calldata locally, with user-provided provenance clearly shown.
+- **Readable event logs:** decode matching custom ABI events or standard ERC-20 layouts while preserving every raw log. Amounts retain raw units.
