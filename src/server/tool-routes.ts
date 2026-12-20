@@ -115,5 +115,6 @@ export function toolRoutes(d: Diagnostics) {
   router.post("/providers", async (req, res) =>
     res.json(await compareProviders(d, req.body)),
   );
+  router.get("/health", async (_req, res) => res.json(await d.network()));
   return router;
 }

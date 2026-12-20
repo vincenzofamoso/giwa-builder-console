@@ -1,3 +1,4 @@
+import HealthTool from "./HealthTool";
 import ProvidersTool from "./ProvidersTool";
 import TimingTool from "./TimingTool";
 import TimelineTool from "./TimelineTool";
@@ -11,6 +12,7 @@ import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  { id: "health", name: "RPC health history", Component: HealthTool },
   { id: "providers", name: "RPC comparison", Component: ProvidersTool },
   { id: "timing", name: "Flashblocks timing dashboard", Component: TimingTool },
   {
