@@ -36,6 +36,7 @@ export function createApp(diagnostics = new Diagnostics()) {
       legacyHeaders: false,
     }),
   );
+  app.use("/api/tools", express.json({ limit: "128kb" }));
   app.get("/health", (_req, res) =>
     res.json({ ok: true, service: "giwa-builder-console", chainId: 91342 }),
   );
@@ -71,10 +72,16 @@ export function createApp(diagnostics = new Diagnostics()) {
       res: express.Response,
       _next: express.NextFunction,
     ) => {
+      if (error?.type === "entity.too.large")
+        return res.status(413).json({ error: "Request body exceeds 128 KB." });
+      if (error?.type === "entity.parse.failed")
+        return res
+          .status(400)
+          .json({ error: "Request body must be valid JSON." });
       if (error instanceof z.ZodError)
         return res.status(400).json({
           error:
-            "Enter a valid 0x-prefixed transaction hash or wallet address.",
+            "Invalid input. Check addresses, hashes, hex data and required fields.",
         });
       if (error?.message === "WRONG_CHAIN")
         return res.status(503).json({

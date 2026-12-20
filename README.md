@@ -90,3 +90,4 @@ Open **Builder tools** below the transaction inspector. These tools are read-onl
 - **Custom ABI decoder:** upload a JSON ABI or artifact and decode calldata locally, with user-provided provenance clearly shown.
 - **Readable event logs:** decode matching custom ABI events or standard ERC-20 layouts while preserving every raw log. Amounts retain raw units.
 - **Visual call traces:** inspect a bounded nested call tree, including caught inner failures. Requires an operator-configured RPC exposing `debug_traceTransaction` with `callTracer`; unsupported methods are reported explicitly.
+- **Transaction simulator:** preview a single call using `eth_simulateV1` against the selected state. Pending simulation uses the chain-checked Flashblocks endpoint. No wallet, signature, or transaction broadcast is involved. [GIWA method documentation](https://docs.giwa.io/giwa-chain/en/network-information/flashblocks).
