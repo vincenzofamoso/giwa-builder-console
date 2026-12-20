@@ -1,3 +1,4 @@
+import { feeBreakdown } from "../shared/fees";
 import { inspectAllowance } from "./allowance";
 import { inspectProxy } from "./proxy";
 import { readContract } from "./contract-read";
@@ -93,5 +94,17 @@ export function toolRoutes(d: Diagnostics) {
   router.post("/allowance", async (req, res) =>
     res.json(await inspectAllowance(d, req.body)),
   );
+  router.get("/fees/:hash", async (req, res) => {
+    const hash = hashInput.parse(req.params.hash);
+    await d.assertNetwork();
+    res.json(
+      feeBreakdown(
+        await d.rpc.request({
+          method: "eth_getTransactionReceipt",
+          params: [hash],
+        }),
+      ),
+    );
+  });
   return router;
 }

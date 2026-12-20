@@ -1,3 +1,4 @@
+import FeesTool from "./FeesTool";
 import AllowanceTool from "./AllowanceTool";
 import ProxyTool from "./ProxyTool";
 import ReadTool from "./ReadTool";
@@ -7,6 +8,7 @@ import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  { id: "fees", name: "Fee breakdown", Component: FeesTool },
   { id: "allowance", name: "Allowance checker", Component: AllowanceTool },
   { id: "proxy", name: "Proxy inspector", Component: ProxyTool },
   { id: "read", name: "Contract reader", Component: ReadTool },
