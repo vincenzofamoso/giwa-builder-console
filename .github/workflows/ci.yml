@@ -14,3 +14,16 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run build
+      - name: Start CLI fixture
+        run: |
+          node test/fixtures/cli-server.mjs &
+          for attempt in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:19192/api/network > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - uses: ./.github/actions/diagnose
+        with:
+          console-url: http://127.0.0.1:19192/
+          command: network
+          strict: "true"

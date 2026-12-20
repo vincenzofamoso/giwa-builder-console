@@ -1,0 +1,31 @@
+name: GIWA diagnostic check
+description: Run the read-only GIWA console CLI against an existing console service (Node 22.12+ required).
+inputs:
+  console-url:
+    description: Console base URL; use a trusted endpoint without embedded credentials.
+    required: true
+  command:
+    description: "Read-only command: network, transaction, proxy or fees."
+    default: network
+  value:
+    description: Transaction hash or contract address, where required.
+    default: ""
+  strict:
+    description: Fail on stale network data, unsuccessful or unsealed transactions, or unavailable results.
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - name: Run diagnostic
+      shell: bash
+      env:
+        GIWA_CONSOLE_URL: ${{ inputs.console-url }}
+        GIWA_COMMAND: ${{ inputs.command }}
+        GIWA_VALUE: ${{ inputs.value }}
+        GIWA_STRICT: ${{ inputs.strict }}
+        ACTION_DIRECTORY: ${{ github.action_path }}
+      run: |
+        args=("$GIWA_COMMAND")
+        if [[ -n "$GIWA_VALUE" ]]; then args+=("$GIWA_VALUE"); fi
+        if [[ "$GIWA_STRICT" == "true" ]]; then args+=(--strict); fi
+        node "$ACTION_DIRECTORY/../../../bin/giwa-console.mjs" "${args[@]}"

@@ -105,3 +105,27 @@ Open **Builder tools** below the transaction inspector. These tools are read-onl
 - **Offline report viewer:** open `?offline=1#tools` to block every app API request, then import a recorded JSON report (maximum 1 MB). The imported snapshot also populates the main inspector. Report text is untrusted historical data; importing does not verify it on-chain.
 - **Report comparison:** compare two validated snapshots locally using escaped JSON Pointer paths. Missing fields and null values remain distinct; timestamps can be ignored. The viewer bounds displayed differences and does not infer reorganizations from ordinary snapshot differences.
 - **Privacy-aware report builder:** preview a sanitized sharing bundle with optional address, byte-data, log and URL removal plus literal private terms. Downloads and issue-editor links use the sanitized copy only. Large drafts require manual attachment; opening an editor never submits an issue. Review every preview because arbitrary decoded data can contain sensitive information.
+- **CLI and GitHub Action:** dependency-free read-only commands and a composite action, exercised against a deterministic fixture in CI.
+
+### CLI and GitHub Actions
+
+Requires Node 22.12+ and an existing console service. From a clone:
+
+```sh
+node bin/giwa-console.mjs network --strict
+node bin/giwa-console.mjs transaction 0xe38d4ae3629398163a0fb53dab37caab15d933f76d7e8dda6645ec6fe7ced136 --strict
+```
+
+Use `--console-url https://console.example.org/` or `GIWA_CONSOLE_URL` for a trusted remote console. Embedded credentials, query strings and insecure non-localhost HTTP are rejected. No signing or broadcast commands exist. Exit codes: 0 successful request; 1 request/chain failure or strict diagnostic failure; 2 invalid invocation. Strict mode requires fresh network data or a successful sealed/safe/finalized transaction; unavailable fee results and contracts without code also fail.
+
+After checkout and Node setup, a local action step is:
+
+```yaml
+- uses: ./.github/actions/diagnose
+  with:
+    console-url: https://console.example.org/
+    command: network
+    strict: 'true'
+```
+
+Other repositories can use `vincenzofamoso/giwa-builder-console/.github/actions/diagnose@COMMIT_SHA`, pinned to a reviewed commit. Set `value` for a transaction hash or proxy address. Inputs are passed through environment variables rather than interpolated into shell code. The action prints diagnostic JSON; review the service's output before using it in public workflow logs. [Composite-action documentation](https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action).

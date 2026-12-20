@@ -1,3 +1,4 @@
+import CliTool from "./CliTool";
 import RedactionTool from "./RedactionTool";
 import CompareTool from "./CompareTool";
 import OfflineTool from "./OfflineTool";
@@ -17,6 +18,7 @@ import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  { id: "cli", name: "CLI and GitHub Action", Component: CliTool },
   {
     id: "redact",
     name: "Privacy-aware report builder",
