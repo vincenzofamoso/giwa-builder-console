@@ -1,3 +1,4 @@
+import TimelineTool from "./TimelineTool";
 import FeesTool from "./FeesTool";
 import AllowanceTool from "./AllowanceTool";
 import ProxyTool from "./ProxyTool";
@@ -8,6 +9,11 @@ import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  {
+    id: "timeline",
+    name: "Live transaction timeline",
+    Component: TimelineTool,
+  },
   { id: "fees", name: "Fee breakdown", Component: FeesTool },
   { id: "allowance", name: "Allowance checker", Component: AllowanceTool },
   { id: "proxy", name: "Proxy inspector", Component: ProxyTool },

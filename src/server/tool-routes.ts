@@ -106,5 +106,10 @@ export function toolRoutes(d: Diagnostics) {
       ),
     );
   });
+  router.get("/observe/:hash", async (req, res) =>
+    res.json(
+      await d.transaction(hashInput.parse(req.params.hash) as `0x${string}`),
+    ),
+  );
   return router;
 }

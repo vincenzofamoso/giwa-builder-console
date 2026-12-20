@@ -284,6 +284,7 @@ export class Diagnostics {
       value: formatEther(transaction.value),
       nonce: transaction.nonce,
       block: receipt?.blockNumber ?? null,
+      blockHash: receipt?.blockHash ?? null,
       gasLimit: transaction.gas,
       gasUsed: receipt?.gasUsed ?? null,
       executionFee: receipt
