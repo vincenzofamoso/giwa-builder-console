@@ -228,6 +228,33 @@ try {
   await expect(tools.getByRole("status")).toContainText("Saved");
   await tools.getByRole("button", { name: "Load", exact: true }).click();
   await expect(tools.getByRole("status")).toContainText("No RPC");
+  const savedLibrary = await page.evaluate(() =>
+    localStorage.getItem("giwa-console-workspaces-v1"),
+  );
+  await page.evaluate(() =>
+    localStorage.setItem("giwa-console-workspaces-v1", "{broken"),
+  );
+  await select.selectOption("abi");
+  await select.selectOption("workspaces");
+  await expect(
+    tools.getByRole("button", { name: "Save workspace", exact: true }),
+  ).toBeDisabled();
+  assert.equal(
+    await page.evaluate(() =>
+      localStorage.getItem("giwa-console-workspaces-v1"),
+    ),
+    "{broken",
+  );
+  await tools
+    .getByLabel("Import library (replaces saved workspaces)")
+    .setInputFiles({
+      name: "valid-library.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(savedLibrary!),
+    });
+  await expect(
+    tools.getByRole("button", { name: "Save workspace", exact: true }),
+  ).toBeEnabled();
   await choose("offline");
   await tools.getByLabel("Or paste report JSON").fill(JSON.stringify(recorded));
   await tools.getByRole("button", { name: "Open report locally" }).click();

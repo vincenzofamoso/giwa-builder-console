@@ -14,21 +14,29 @@ export default function WorkspaceTool({ transaction, abi, setAbi }: ToolProps) {
     [name, setName] = useState(""),
     [address, setAddress] = useState(transaction?.to || ""),
     [hash, setHash] = useState(transaction?.hash || ""),
-    [message, setMessage] = useState("");
+    [message, setMessage] = useState(""),
+    [readFailure, setReadFailure] = useState(false),
+    [rawBackup, setRawBackup] = useState("");
   useEffect(() => {
     try {
       const text = localStorage.getItem(WORKSPACE_KEY);
+      setRawBackup(text || "");
       if (text) setLibrary(parseWorkspaces(text));
     } catch {
+      setReadFailure(true);
       setMessage(
-        "Stored library could not be read. Export or repair it before saving changes.",
+        "Stored library could not be read. Writes are disabled. Download a recovery copy, then import a valid library to replace it.",
       );
     }
   }, []);
-  function save(next: WorkspaceLibrary) {
+  function save(next: WorkspaceLibrary, replaceUnreadable = false) {
+    if (readFailure && !replaceUnreadable)
+      throw new Error("Unreadable library has not been replaced.");
     const valid = parseWorkspaces(stringify(next));
     localStorage.setItem(WORKSPACE_KEY, stringify(valid));
     setLibrary(valid);
+    setReadFailure(false);
+    setRawBackup(stringify(valid));
     setMessage("Saved in this browser.");
   }
   function attempt(fn: () => void) {
@@ -61,6 +69,7 @@ export default function WorkspaceTool({ transaction, abi, setAbi }: ToolProps) {
       />
       <p>{abi.length} ABI entries currently loaded</p>
       <button
+        disabled={readFailure}
         onClick={() =>
           attempt(() => {
             const nextId = id || crypto.randomUUID();
@@ -126,7 +135,19 @@ export default function WorkspaceTool({ transaction, abi, setAbi }: ToolProps) {
           </button>
         </div>
       ))}
-      <button onClick={() => downloadJSON(library, "giwa-workspaces.json")}>
+      {readFailure && rawBackup && (
+        <button
+          onClick={() =>
+            downloadJSON({ raw: rawBackup }, "giwa-workspace-recovery.json")
+          }
+        >
+          Download unreadable library recovery copy
+        </button>
+      )}
+      <button
+        disabled={readFailure}
+        onClick={() => downloadJSON(library, "giwa-workspaces.json")}
+      >
         Export workspaces
       </button>
       <label className="field">
@@ -141,7 +162,7 @@ export default function WorkspaceTool({ transaction, abi, setAbi }: ToolProps) {
               if (file.size > 262144)
                 throw new Error("Workspace library exceeds 256 KB.");
               const imported = parseWorkspaces(await file.text());
-              attempt(() => save(imported));
+              attempt(() => save(imported, true));
             } catch (error: any) {
               setMessage(error.message || "Invalid library");
             }
