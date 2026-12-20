@@ -1,3 +1,4 @@
+import CompareTool from "./CompareTool";
 import OfflineTool from "./OfflineTool";
 import WorkspaceTool from "./WorkspaceTool";
 import BulkTool from "./BulkTool";
@@ -15,6 +16,7 @@ import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  { id: "compare", name: "Report comparison", Component: CompareTool },
   { id: "offline", name: "Offline report viewer", Component: OfflineTool },
   { id: "workspaces", name: "Saved workspaces", Component: WorkspaceTool },
   { id: "bulk", name: "Bulk transaction inspector", Component: BulkTool },

@@ -275,7 +275,7 @@ export default function App() {
                 <h2>Transaction details</h2>
                 {tx && (
                   <a
-                    href={tx.explorer}
+                    href={`https://sepolia-explorer.giwa.io/tx/${tx.hash}`}
                     target="_blank"
                     rel="noreferrer"
                     className="status"

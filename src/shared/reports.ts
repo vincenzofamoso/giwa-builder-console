@@ -1,3 +1,4 @@
+import { z } from "zod";
 export function parseReport(text: string) {
   if (text.length > 1048576) throw new Error("Report exceeds 1 MB.");
   const report = JSON.parse(text);
@@ -52,6 +53,39 @@ export function parseReport(text: string) {
       typeof report.network.latest.number !== "string")
   )
     throw new Error("Invalid network report.");
+  const address = z.string().regex(/^0x[0-9a-fA-F]{40}$/);
+  if (report.transaction)
+    z.object({
+      from: address,
+      to: address.nullable(),
+      value: z.string().regex(/^\d+(?:\.\d+)?$/),
+      nonce: z.number().int().nonnegative(),
+      block: z.string().regex(/^\d+$/).nullable(),
+      gasUsed: z.string().regex(/^\d+$/).nullable(),
+      executionFee: z.string().nullable(),
+      feeNote: z.string(),
+      decoded: z.object({ name: z.string() }),
+      suggestions: z.array(z.string()),
+      calldata: z.string().regex(/^0x(?:[0-9a-fA-F]{2})*$/),
+    }).parse(report.transaction);
+  if (report.network)
+    z.object({
+      latencyMs: z.number().nonnegative(),
+      latest: z.object({
+        number: z.string().regex(/^\d+$/),
+        seconds: z.number().nonnegative(),
+        stale: z.boolean(),
+      }),
+      flashblocks: z.object({ available: z.boolean() }),
+      warnings: z.array(z.string()),
+      nonce: z
+        .object({
+          sealed: z.number().int(),
+          pending: z.number().int(),
+          note: z.string(),
+        })
+        .nullable(),
+    }).parse(report.network);
   return report;
 }
 export const offlineMode = () =>
