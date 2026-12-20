@@ -58,6 +58,7 @@ export function useTask() {
 export function TaskStatus({ task }: { task: ReturnType<typeof useTask> }) {
   return (
     <>
+      {task.busy && <p role="status">Request in progress…</p>}
       {task.error && (
         <p className="notice error" role="alert">
           {task.error}

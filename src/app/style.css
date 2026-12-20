@@ -733,3 +733,48 @@ summary {
   text-align: left;
   overflow-wrap: anywhere;
 }
+
+.tool-form {
+  line-height: 1.6;
+}
+.tool-form > p,
+.tool-form .field {
+  margin: 0;
+}
+.tool-form button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid #d8ddd4;
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+}
+.tool-form button:hover:not(:disabled) {
+  border-color: var(--green);
+}
+.tool-form input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+  padding: 0;
+  accent-color: var(--green);
+}
+.tool-form input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.tool-result {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.tool-form svg {
+  max-width: 100%;
+}

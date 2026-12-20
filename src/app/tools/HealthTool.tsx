@@ -45,7 +45,7 @@ export default function HealthTool() {
                 : 140 - ((s.value?.browserLatencyMs || 0) / max) * 120
             }
             r="4"
-            fill={s.error ? "#ef6666" : "#68e6bf"}
+            fill={s.error ? "#ef6666" : "#37765c"}
           >
             <title>
               {new Date(s.at).toISOString()}:{" "}
