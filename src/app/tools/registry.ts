@@ -1,3 +1,4 @@
+import AllowanceTool from "./AllowanceTool";
 import ProxyTool from "./ProxyTool";
 import ReadTool from "./ReadTool";
 import StateTool from "./StateTool";
@@ -6,6 +7,7 @@ import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  { id: "allowance", name: "Allowance checker", Component: AllowanceTool },
   { id: "proxy", name: "Proxy inspector", Component: ProxyTool },
   { id: "read", name: "Contract reader", Component: ReadTool },
   { id: "state", name: "State-change viewer", Component: StateTool },

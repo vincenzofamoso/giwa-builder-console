@@ -1,3 +1,4 @@
+import { inspectAllowance } from "./allowance";
 import { inspectProxy } from "./proxy";
 import { readContract } from "./contract-read";
 import { stateChanges } from "../shared/state-diff";
@@ -88,6 +89,9 @@ export function toolRoutes(d: Diagnostics) {
   );
   router.get("/proxy/:address", async (req, res) =>
     res.json(await inspectProxy(d, req.params.address)),
+  );
+  router.post("/allowance", async (req, res) =>
+    res.json(await inspectAllowance(d, req.body)),
   );
   return router;
 }

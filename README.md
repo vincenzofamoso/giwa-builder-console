@@ -94,3 +94,4 @@ Open **Builder tools** below the transaction inspector. These tools are read-onl
 - **State-change viewer:** inspect native balance, nonce, code and storage differences from `prestateTracer` in diff mode. Missing fields remain unknown, and results are bounded to 1,000 changes.
 - **Contract reader:** select a view/pure function from your loaded ABI, enter JSON arguments, and read latest, safe or finalized state. Overloads are selected by their full parameter list; write functions are rejected server-side.
 - **Proxy inspector:** observe [ERC-1967](https://eips.ethereum.org/EIPS/eip-1967) implementation/admin/beacon slots and exact EIP-1167 clone bytecode at one sealed block. A missing pattern is not evidence that a contract is immutable.
+- **Allowance checker:** read an exact token/owner/spender allowance at a pinned block. Optional metadata failures never turn into an assumed decimal count. Maximum approvals are identified without making safety claims.
