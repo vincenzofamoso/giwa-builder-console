@@ -1,3 +1,4 @@
+import { compareProviders } from "./providers";
 import { feeBreakdown } from "../shared/fees";
 import { inspectAllowance } from "./allowance";
 import { inspectProxy } from "./proxy";
@@ -110,6 +111,9 @@ export function toolRoutes(d: Diagnostics) {
     res.json(
       await d.transaction(hashInput.parse(req.params.hash) as `0x${string}`),
     ),
+  );
+  router.post("/providers", async (req, res) =>
+    res.json(await compareProviders(d, req.body)),
   );
   return router;
 }

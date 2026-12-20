@@ -1,3 +1,4 @@
+import ProvidersTool from "./ProvidersTool";
 import TimingTool from "./TimingTool";
 import TimelineTool from "./TimelineTool";
 import FeesTool from "./FeesTool";
@@ -10,6 +11,7 @@ import TraceTool from "./TraceTool";
 import EventsTool from "./EventsTool";
 import AbiTool from "./AbiTool";
 export const tools = [
+  { id: "providers", name: "RPC comparison", Component: ProvidersTool },
   { id: "timing", name: "Flashblocks timing dashboard", Component: TimingTool },
   {
     id: "timeline",
