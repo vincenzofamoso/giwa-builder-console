@@ -1,3 +1,4 @@
+import { stateChanges } from "../shared/state-diff";
 import { simulate } from "./simulation";
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
@@ -64,5 +65,21 @@ export function toolRoutes(d: Diagnostics) {
   router.post("/simulate", async (req, res) =>
     res.json(await simulate(d, req.body)),
   );
+  router.get("/state/:hash", async (req, res) => {
+    const hash = hashInput.parse(req.params.hash);
+    await d.assertNetwork();
+    const diff = await capability(d.rpc, "debug_traceTransaction", [
+      hash,
+      {
+        tracer: "prestateTracer",
+        tracerConfig: { diffMode: true },
+        timeout: "5s",
+      },
+    ]);
+    res.json({
+      ...diff,
+      result: diff.available ? stateChanges(diff.result) : undefined,
+    });
+  });
   return router;
 }
