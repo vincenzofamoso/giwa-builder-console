@@ -12,7 +12,8 @@
     "build": "tsc --noEmit && vite build && esbuild src/server/index.ts --bundle --platform=node --packages=external --format=esm --outfile=dist/server.mjs",
     "start": "node dist/server.mjs",
     "test": "vitest run",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "test:browser": "tsx test/browser/smoke.ts"
   },
   "license": "MIT",
   "dependencies": {

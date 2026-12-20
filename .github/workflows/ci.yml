@@ -27,3 +27,7 @@ jobs:
           console-url: http://127.0.0.1:19192/
           command: network
           strict: "true"
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Exercise all tools in desktop and mobile browsers
+        run: npm run test:browser

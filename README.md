@@ -135,3 +135,7 @@ Other repositories can use `vincenzofamoso/giwa-builder-console/.github/actions/
 Inspect a UID against the official GIWA Sepolia EAS predeploy, at one sealed block. The tool shows issuance time, expiry, revocation, recipient, attester, schema registry information and known schema payloads. Optional expected issuer/recipient/schema fields produce explicit match results. A false Verified Address claim remains false even when the record is active; activity alone never establishes trust or access eligibility. Balance proof arrays are decoded as payloads, not validated. [Official deployment and schema reference](https://docs.giwa.io/giwa-chain/en/giwa-ecosystem/dojang/contracts).
 
 All 20 tools are available through the Builder tools selector. Advanced methods depend on the configured provider: the public RPC may decline tracing or simulation. Unsupported capabilities are shown explicitly, while other upstream failures remain errors. No tool signs or broadcasts transactions.
+
+### Browser integration checks
+
+After `npm ci`, run `npx playwright install chromium`, `npm run build` and `npm run test:browser`. The deterministic fixture exercises every tool through the real UI and API, checks desktop/mobile overflow, verifies downloads and local workspace behavior, and asserts that offline mode makes zero API requests. It uses no external RPC or signing keys. CI runs this alongside the unit/API suite and the composite action fixture.
